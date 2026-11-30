@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Garuda and Amrita · The White Horse</title>
+<script>
+  // pages live inside the music player (index.html); opened on their own, they hop into it
+  if (window.top === window) location.replace('index.html#p=' + encodeURIComponent(location.pathname.split('/').pop() + location.hash));
+</script>
+
 <style>
   @font-face { font-family: "Yatra One"; src: url(fonts/yatra-one-latin-400-normal.woff2) format("woff2"); font-display: swap; }
   :root {
@@ -65,7 +70,7 @@
 
 <div class="card" id="card" aria-live="polite"><p id="text"></p></div>
 
-<a class="btn home" href="index.html" aria-label="Back to the home page">
+<a class="btn home" href="home.html" aria-label="Back to the home page">
   <svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7M6 10v9h12v-9"/></svg>
 </a>
 <nav class="controls" aria-label="Story">
@@ -79,7 +84,7 @@
 <script>
 const META = {"disc": {"x": 2331, "y": 250, "w": 1005, "h": 1029}, "ring": {"x": 2330, "y": 249, "w": 1006, "h": 1007}, "face": {"x": 2615, "y": 599, "w": 448, "h": 352}, "sand": {"x": 0, "y": 1300, "w": 5760, "h": 860}, "horse": {"x": 3594, "y": 441, "w": 2061, "h": 1719}, "kadru": {"x": 1526, "y": 440, "w": 1248, "h": 1720}, "vinata": {"x": 257, "y": 460, "w": 1300, "h": 1700}, "waveA": {"x": 0, "y": 806, "w": 5760, "h": 1354}, "waveB": {"x": 0, "y": 741, "w": 5760, "h": 1419}, "waveC": {"x": 0, "y": 896, "w": 5760, "h": 1264}, "ray1": {"x": 619, "y": 0, "w": 1666, "h": 571, "r0": 604.6503121639813, "r1": 2335.3854071651645, "a": -159.0966160459071}, "ray2": {"x": 1761, "y": 0, "w": 669, "h": 397, "r0": 573.7813172280883, "r1": 1306.1883478273721, "a": -140.41176837110487}, "ray3": {"x": 2296, "y": 0, "w": 310, "h": 261, "r0": 573.0593337517504, "r1": 922.3123115301021, "a": -119.75918458502498}, "ray4": {"x": 2717, "y": 0, "w": 164, "h": 216, "r0": 540.8890828996274, "r1": 760.4426342598106, "a": -93.00659487115831}, "ray5": {"x": 2951, "y": 0, "w": 206, "h": 253, "r0": 535.3849082669402, "r1": 817.2539385038166, "a": -71.25965228129769}, "ray6": {"x": 3129, "y": 0, "w": 318, "h": 324, "r0": 556.0035971106662, "r1": 967.6698817262011, "a": -54.233744911188566}, "ray7": {"x": 3259, "y": 0, "w": 554, "h": 452, "r0": 555.2368863827403, "r1": 1232.1038917234212, "a": -39.18705595542562}, "ray8": {"x": 3360, "y": 0, "w": 1268, "h": 637, "r0": 558.1442465886395, "r1": 1941.5468060286366, "a": -22.648229069050032}, "ray9": {"x": 3383, "y": 91, "w": 2377, "h": 775, "r0": 552.7096887155136, "r1": 2999.07319017059, "a": -9.220805682339083}, "ray10": {"x": 0, "y": 625, "w": 2269, "h": 265, "r0": 568.7398350739994, "r1": 2835.800592425356, "a": 179.00705143041668}, "ray11": {"x": 0, "y": 881, "w": 2329, "h": 977, "r0": 549.5243397703144, "r1": 3039.7850252937296, "a": 159.30915846515663}, "ray12": {"x": 3315, "y": 915, "w": 2445, "h": 278, "r0": 540.5931927059386, "r1": 2958.0114942305413, "a": 9.371758232096768}, "ray13": {"x": 3222, "y": 1100, "w": 1763, "h": 785, "r0": 562.4739993990834, "r1": 2425.747307532258, "a": 32.2009604986876}, "ray14": {"x": 1251, "y": 1103, "w": 1215, "h": 782, "r0": 552.9593113421638, "r1": 1940.289926789293, "a": 139.85835368771023}, "ray15": {"x": 2134, "y": 1242, "w": 553, "h": 643, "r0": 541.5902510200863, "r1": 1326.0980355916377, "a": 115.34894943075489}, "ray16": {"x": 2991, "y": 1250, "w": 719, "h": 635, "r0": 559.236086103177, "r1": 1427.3345788566885, "a": 59.77580274287686}, "ray17": {"x": 2723, "y": 1311, "w": 233, "h": 574, "r0": 561.0080213330288, "r1": 1136.0409323611539, "a": 89.36813972248709}, "shine": {"x": 3123, "y": 162, "w": 1482, "h": 1468}};
 const W = 5760, H = 2160;
-const PREV_PAGE = 'screen3.html', NEXT_PAGE = null; // screen 5 links in here once it exists
+const PREV_PAGE = 'screen3.html', NEXT_PAGE = 'screen5.html';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const canvas = document.getElementById('scene'), ctx = canvas.getContext('2d');
 const SKY = '#6b61c8';

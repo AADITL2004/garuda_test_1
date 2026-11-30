@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Garuda and Amrita · The Cracked Egg</title>
+<script>
+  // pages live inside the music player (index.html); opened on their own, they hop into it
+  if (window.top === window) location.replace('index.html#p=' + encodeURIComponent(location.pathname.split('/').pop() + location.hash));
+</script>
+
 <style>
   @font-face { font-family: "Yatra One"; src: url(fonts/yatra-one-latin-400-normal.woff2) format("woff2"); font-display: swap; }
   :root {
@@ -66,7 +71,7 @@
 
 <div class="card" id="card" aria-live="polite"><p id="text"></p></div>
 
-<a class="btn home" href="index.html" aria-label="Back to the home page">
+<a class="btn home" href="home.html" aria-label="Back to the home page">
   <svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7M6 10v9h12v-9"/></svg>
 </a>
 <nav class="controls" aria-label="Story">
